@@ -325,6 +325,9 @@ public class FpsOverlay : Form
         menu.Items.Add(header);
         menu.Items.Add(new ToolStripSeparator());
 
+        menu.Items.Add(Toggle("Show overlay\tCtrl+Alt+F", "hud"));
+        menu.Items.Add(new ToolStripSeparator());
+
         ToolStripMenuItem pos = new ToolStripMenuItem("Position");
         pos.DropDownItems.Add(PosItem("Top left",     "TL"));
         pos.DropDownItems.Add(PosItem("Top right",    "TR"));
@@ -430,6 +433,7 @@ public class FpsOverlay : Form
                         "FPS Overlay", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+            if (key == "hud") { hudOn = !hudOn; Redraw(); return; }
             if      (key == "outline") cfg.Outline = !cfg.Outline;
             else if (key == "color")   cfg.ColorCode = !cfg.ColorCode;
             else if (key == "label")   cfg.ShowFpsLabel = !cfg.ShowFpsLabel;
@@ -463,7 +467,8 @@ public class FpsOverlay : Form
             else if (tag.StartsWith("tog:", StringComparison.Ordinal))
             {
                 string k = tag.Substring(4);
-                if      (k == "outline") it.Checked = cfg.Outline;
+                if      (k == "hud")     it.Checked = hudOn;
+                else if (k == "outline") it.Checked = cfg.Outline;
                 else if (k == "color")   it.Checked = cfg.ColorCode;
                 else if (k == "label")   it.Checked = cfg.ShowFpsLabel;
                 else if (k == "low")     it.Checked = cfg.Show1PercentLow;
