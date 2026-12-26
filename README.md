@@ -1,6 +1,6 @@
 # FPS Overlay
 
-A lightweight FPS counter for games on Windows. No installer, no account, no telemetry.
+Shows how many frames per second a game is running at, in the corner of the screen. For Windows, in a 26 KB program with no installer, no account and no telemetry.
 
 Frames are measured through [Intel PresentMon](https://github.com/GameTechDev/PresentMon)
 over ETW — nothing is injected into the game — and painted onto a layered window
@@ -13,6 +13,8 @@ memory           ~45 MB
 ```
 
 ## Usage
+
+There is no download yet: [build it](#building) once, which takes a command and nothing to install. Then open:
 
 ```
 Fps.bat
@@ -92,6 +94,6 @@ administrator rights. Every tool in this category has the same requirement.
 
 Measurement by [Intel PresentMon](https://github.com/GameTechDev/PresentMon) (MIT).
 
-## Licence
+## License
 
-MIT
+[MIT](LICENSE)
